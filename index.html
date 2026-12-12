@@ -103,7 +103,7 @@
           Ihr Browser unterstützt das Video-Tag nicht.
         </video>
         <img id="clientImage" alt=""
-             loading="lazy" decoding="async"
+             decoding="async"
              width="1040" height="585" />
       </div>
 
@@ -111,12 +111,12 @@
         <h2 class="section-title"></h2>
         <ul class="clients" id="clientsList">
           <li tabindex="0" data-img="Airbnb1.jpeg">Airbnb</li>
-          <li tabindex="0" data-img="032c.jpeg">032c</li>
-          <li tabindex="0" data-img="Dior.jpeg">Dior</li>
           <li tabindex="0" data-img="coberlin.jpg">C/O Berlin</li>
+          <li tabindex="0" data-img="Dior.jpeg">Dior</li>
           <li tabindex="0" data-img="drmartens.jpg">Dr. Martens</li>
-          <li tabindex="0" data-img="Kadewe.jpg">KaDeWe</li>
           <li tabindex="0" data-img="ernst.jpeg">Ernst Busch Berlin</li>
+          <li tabindex="0" data-img="Kadewe.jpg">KaDeWe</li>
+          <li tabindex="0" data-img="032c.jpeg">032c</li>
           <li tabindex="0" data-img="langston-uibel.jpg">Langston Uibel</li>
         </ul>
 
@@ -192,6 +192,19 @@
           videoEl.pause();
         }
       },{threshold:0.25}).observe(mediaBox);
+
+      // Kundenbilder im Hintergrund vorladen, damit sie beim Hovern sofort da sind
+      window.addEventListener('load', () => {
+        const preload = () => {
+          list.querySelectorAll('li[data-img]').forEach(li => {
+            const i = new Image();
+            i.decoding = 'async';
+            i.src = li.dataset.img;
+          });
+        };
+        if ('requestIdleCallback' in window) requestIdleCallback(preload, { timeout: 1500 });
+        else setTimeout(preload, 300);
+      });
     })();
   </script>
 </body>
